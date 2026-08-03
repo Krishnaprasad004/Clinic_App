@@ -1,0 +1,27 @@
+# Frontend
+frontend/node_modules
+frontend/.DS_Store
+frontend/dist
+frontend/dist-ssr
+frontend/*.local
+frontend/.env
+frontend/.nitro
+frontend/.tanstack
+frontend/.wrangler
+frontend/.output
+frontend/.vinxi
+frontend/.vercel
+frontend/__unconfig*
+frontend/todos.json
+
+# Backend
+backend/__pycache__
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.venv
+backend/venv
+backend/.env
+
+# Root
+.DS_Store
+node_modules

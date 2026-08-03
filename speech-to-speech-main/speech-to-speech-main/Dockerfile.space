@@ -1,0 +1,44 @@
+# CPU-only Dockerfile for deploying this speech-to-speech server to a
+# Hugging Face Space (Docker SDK). Separate from the root Dockerfile, which
+# is CUDA-based and pairs with docker-compose.yml's multi-container
+# (llama.cpp + pipeline) GPU topology — neither fits a single-container CPU
+# Space. This build uses Kokoro TTS + Parakeet STT on CPU and OpenAI's
+# Responses API for the LLM (no bundled local model server needed).
+#
+# IMPORTANT — read SPACE_README.md before deploying: free-tier Spaces sleep
+# after inactivity, which drops any open realtime WebSocket session.
+
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PIP_NO_CACHE_DIR=1
+# Writable cache dir for model downloads — Spaces run containers as a non-root
+# UID and only guarantee write access under /data or the app's own HOME.
+ENV HF_HOME=/home/user/.cache/huggingface
+ENV PATH="/home/user/.local/bin:${PATH}"
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        git \
+        libportaudio2 \
+        libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Spaces expect the container to run as a non-root user (convention: UID 1000).
+RUN useradd -m -u 1000 user
+USER user
+WORKDIR /home/user/app
+
+COPY --chown=user pyproject.toml README.md LICENSE MANIFEST.in ./
+RUN pip install --user --no-cache-dir ".[kokoro]" || true
+
+COPY --chown=user . .
+RUN pip install --user --no-cache-dir ".[kokoro]"
+RUN python -c "import nltk; nltk.download('punkt_tab'); nltk.download('averaged_perceptron_tagger_eng')"
+
+# Spaces route external traffic to $PORT (defaults to 7860 if unset).
+EXPOSE 7860
+
+CMD ["sh", "-c", "speech-to-speech --mode realtime --ws_host 0.0.0.0 --ws_port ${PORT:-7860} --tts kokoro --device cpu"]

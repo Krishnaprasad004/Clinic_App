@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-brand-50: #eef0fe;
+  --color-brand-100: #dfe2fb;
+  --color-brand-200: #cdd0f5;
+  --color-brand-500: #4f46e5;
+  --color-brand-600: #4338ca;
+  --color-brand-700: #3730a3;
+
+  --color-ink-900: #1b1d2a;
+  --color-ink-700: #5b5e76;
+  --color-ink-500: #6b6f8a;
+  --color-ink-400: #71748c;
+  --color-ink-300: #9296b0;
+
+  --color-line-100: #f0f1f7;
+  --color-line-200: #e7e8f0;
+  --color-line-300: #ebecf3;
+
+  --color-success-500: #0f9d6b;
+  --color-success-50: #e6f6ef;
+  --color-warning-500: #d68b00;
+  --color-warning-50: #fcf3e0;
+  --color-danger-500: #e23b54;
+  --color-danger-50: #fdebee;
+  --color-info-500: #2563eb;
+  --color-info-50: #e7eefc;
+  --color-violet-500: #7c3aed;
+  --color-violet-50: #f0e9fd;
+
+  --color-instagram: #d6256b;
+  --color-facebook: #2563eb;
+  --color-google: #ea4335;
+  --color-whatsapp: #16a34a;
+  --color-youtube: #ef4444;
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-count-up {
+  animation: count-up 0.5s ease forwards;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f7f7fb;
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
